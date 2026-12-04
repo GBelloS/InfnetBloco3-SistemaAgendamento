@@ -25,7 +25,7 @@ A VidaPet é uma clínica veterinária pequena que atende cães e gatos. Hoje a 
 4. Uma consulta só pode ser cancelada se ainda estiver como agendada.
 5. Somente consultas agendadas podem ser marcadas como realizadas, e apenas pelo veterinário da consulta.
 
-## 1. Levante os requisitos do sistema especificado
+## TP1.1 Levante os requisitos do sistema especificado
 
 > Requisitos marcados com `*` foram sugestões pedidas para I.A. com a intenção de melhorar a qualidade do projeto.
 >
@@ -71,11 +71,11 @@ A VidaPet é uma clínica veterinária pequena que atende cães e gatos. Hoje a 
 - **RNF20\***: A interface do sistema deve ser responsiva, permitindo que os veterinários acessem e preencham as observações das consultas confortavelmente através de tablets ou smartphones dentro dos consultórios, além do uso em computadores desktop na recepção.
 - **RNF21\***: O sistema deve ser uma aplicação web compatível com as versões mais recentes dos principais navegadores do mercado (Google Chrome, Mozilla Firefox, Safari e Microsoft Edge).
 
-## 2. Especifique os casos de uso em UML
+## TP1.2 Especifique os casos de uso em UML
 
 ![Casos de Uso em UML](diagrama-uml.jpg)
 
-## 5. Justifique o escopo definido para esta entrega
+## TP1.5 Justifique o escopo definido para esta entrega
 
 ### Priorizando com MoSCoW
 
@@ -146,6 +146,4 @@ Cada categoria de prioridade do MoSCoW está definida, com sua respectiva justif
 
 Demais foram explícitas pelo enunciado ou sugeridas pela I.A. com a intenção de melhorar a qualidade do projeto, conforme indicado.
 
-## Link para o repositório GitHub
-
-> https://github.com/GBelloS/InfnetBloco3-SistemaAgendamento
+> [Link para o repositório GitHub](https://github.com/GBelloS/InfnetBloco3-SistemaAgendamento)
