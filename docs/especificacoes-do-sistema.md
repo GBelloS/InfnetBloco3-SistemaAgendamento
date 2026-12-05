@@ -147,3 +147,108 @@ Cada categoria de prioridade do MoSCoW está definida, com sua respectiva justif
 Demais foram explícitas pelo enunciado ou sugeridas pela I.A. com a intenção de melhorar a qualidade do projeto, conforme indicado.
 
 > [Link para o repositório GitHub](https://github.com/GBelloS/InfnetBloco3-SistemaAgendamento)
+
+## TP2.1 Modele o diagrama de classes do sistema
+
+```mermaid
+classDiagram
+    class Autenticador {
+        +CriarUsuario() Usuario$
+        +AutenticarUsuario() Usuario$
+    }
+    class Banco {
+        +AddUsuario() void$
+        +GetUsuario() Usuario$
+        
+        +GetAnimais() List$
+        +AddAnimal() void$
+        
+        +GetConsultas() List$
+        +AddConsulta() void$
+    }
+    class Usuario {
+        <<abstract>>
+        #MostrarMenu()* void
+    }
+
+    class Recepcionista {
+        +MostrarMenu() void
+
+        -RegistrarAnimal() void
+        -EditarAnimal() void
+     
+        -RegistrarVeterinario() void
+     
+        -RegistrarConsulta() void
+        -ReagendarConsulta() void
+        -CancelarConsulta() void
+        -GerarRelatorio() void
+        -ConsultarHistorico() void
+        -VisualizarConsultas() void
+        -InserirObs() void
+    }
+    class Animal {
+        -nome: string
+        -especie: Especie
+        -idade: int
+        -nomeTutor: string
+        -telTutor: string
+        
+        +Mostrar() void
+
+        +SetNome() void
+        +SetEspecie() void
+        +SetIdade() void
+        +SetNomeTutor() void
+        +SetTelTutor() void
+    }
+    class Especie {
+        <<enumeration>>
+        +cao = "cão"
+        +gato = "gato"
+    }
+
+    class Veterinario {
+        -nome: string
+        -crmv: string
+        
+        +MostrarVeterinarios() void$
+        +GetVeterinario() Veterinario$
+
+        +MostrarMenu() void
+        -ConcluirConsulta() void
+        -VisualizarConsultas() void
+        -InserirObs() void
+    }
+
+    class Consulta {
+        -animal: Animal
+        -veterinario: Veterinario
+        -horario: DateTime
+        -situacao: Situacao
+        -obs: string
+        
+        +SetHorario() void
+        +SetObs() void
+
+        +Mostrar() void
+        +Cancelar() void
+        +Concluir() void
+    }
+    class Situacao {
+        <<enumeration>>
+        +agendada = "agendada"
+        +realizada = "realizada"
+        +cancelada = "cancelada"
+    }
+    Autenticador -- Banco
+    Banco o-- Usuario
+    Usuario <|-- Recepcionista
+    Banco o-- Animal
+    Animal --> Especie
+    Usuario <|-- Veterinario
+    Banco o-- Consulta
+    Consulta --> Animal
+    Consulta --> Veterinario
+    Consulta --> Situacao
+```
