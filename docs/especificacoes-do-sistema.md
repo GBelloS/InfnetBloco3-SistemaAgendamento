@@ -154,22 +154,31 @@ Demais foram explícitas pelo enunciado ou sugeridas pela I.A. com a intenção 
 classDiagram
     class Autenticador {
         +CriarUsuario() Usuario$
+        %% Program
         +AutenticarUsuario() Usuario$
     }
     class Banco {
+        %% Autenticador
         +AddUsuario() void$
+        %% Autenticador
         +GetUsuario() Usuario$
         
+        %% Recepcionista
         +GetAnimais() List$
+        %% Recepcionista
         +AddAnimal() void$
         
+        %% Recepcionista, Veterinario
         +GetConsultas() List$
+        %% Recepcionista
         +AddConsulta() void$
     }
     class Usuario {
         <<abstract>>
         #MostrarMenu()* void
     }
+    Autenticador -- Banco
+    Banco o-- Usuario
 
     class Recepcionista {
         +MostrarMenu() void
@@ -207,12 +216,17 @@ classDiagram
         +cao = "cão"
         +gato = "gato"
     }
+    Usuario <|-- Recepcionista
+    Banco o-- Animal
+    Animal --> Especie
 
     class Veterinario {
         -nome: string
         -crmv: string
         
+        %% Recepcionista
         +MostrarVeterinarios() void$
+        %% Recepcionista
         +GetVeterinario() Veterinario$
 
         +MostrarMenu() void
@@ -220,6 +234,7 @@ classDiagram
         -VisualizarConsultas() void
         -InserirObs() void
     }
+    Usuario <|-- Veterinario
 
     class Consulta {
         -animal: Animal
@@ -241,14 +256,113 @@ classDiagram
         +realizada = "realizada"
         +cancelada = "cancelada"
     }
-    Autenticador -- Banco
-    Banco o-- Usuario
-    Usuario <|-- Recepcionista
-    Banco o-- Animal
-    Animal --> Especie
-    Usuario <|-- Veterinario
     Banco o-- Consulta
     Consulta --> Animal
     Consulta --> Veterinario
     Consulta --> Situacao
+```
+
+## TP2.2 Elabore os diagramas de sequência e comunicação
+
+### Cenário 1: "Registro de Animal"
+
+Neste cenário exemplifiquei o processo de autenticação, estará ausente nos próximos cenários
+
+#### Diagrama de Sequência 1
+
+```mermaid
+sequenceDiagram
+    actor r as Recepcionista
+    participant a as :Autenticador
+    participant u as recepcionista:Usuario
+    participant b as :Banco
+
+    r->>a: AutenticarUsuario(usuario)
+
+    a->>u: RegistrarAnimal()
+
+    u->>b: AddAnimal(animal)
+    b-->>u: true
+
+    u-->>r: mostra o sucesso
+```
+
+#### Diagrama de Comunicação 1
+
+```mermaid
+flowchart LR
+    r(("Recepcionista")) -- "1: AutenticarUsuario(usuario)" --> a[":Autenticador"]
+    a -- "2: RegistrarAnimal()" --> u["recepcionista:Usuario"]
+    u -- "3: AddAnimal(animal)" --> b[":Banco"]
+```
+
+### Cenário 2: "Registro de Veterinário"
+
+Neste cenário e no próximo ocultei o processo de autenticação
+
+#### Diagrama de Sequência 2
+
+```mermaid
+sequenceDiagram
+    actor r as Recepcionista
+    participant u as recepcionista:Usuario
+    participant a as :Autenticador
+    participant b as :Banco
+
+    r->>u: RegistrarVeterinario()
+
+    u->>a: CriarUsuario()
+
+    a->>b: AddUsuario(veterinario)
+    b-->>a: true
+
+    a-->>u: veterinario
+    u-->>r: mostra o sucesso
+```
+
+#### Diagrama de Comunicação 2
+
+```mermaid
+flowchart LR
+    r(("Recepcionista")) -- "1: RegistrarVeterinario()" --> u["recepcionista:Usuario"]
+    u -- "2: CriarUsuario()" --> a[":Autenticador"]
+    a -- "3: AddUsuario(veterinario)" --> b[":Banco"]
+```
+
+### Cenário 3: "Registro de Consulta"
+
+#### Diagrama de Sequência 3
+
+```mermaid
+sequenceDiagram
+    actor r as Recepcionista
+    participant u as recepcionista:Usuario
+    participant b as :Banco
+    participant v as :Veterinario
+
+    r->>u: RegistrarConsulta()
+
+    u->>b: GetAnimais()
+    b-->>u: animais
+    u-->>r: mostra os animais
+    r->>u: escolhe o animal
+
+    u->>v: MostrarVeterinarios()
+    v-->>r: mostra os veterinarios
+    r->>u: escolhe o veterinario
+    u->>v: GetVeterinario(indice)
+    v-->>u: veterinario
+
+    u->>b: AddConsulta(consulta)
+    b-->>u: true
+    u-->>r: mostra o sucesso
+```
+
+#### Diagrama de Comunicação 3
+
+```mermaid
+flowchart LR
+    r(("Recepcionista")) -- "1: RegistrarConsulta()<br>3: escolhe o animal<br>5: escolhe o veterinario" --> u["recepcionista:Usuario"]
+    u -- "2: GetAnimais()<br>7: AddConsulta(consulta)" --> b[":Banco"]
+    u -- "4: MostrarVeterinarios()<br>6: GetVeterinario(indice)" --> v[":Veterinario"]
 ```

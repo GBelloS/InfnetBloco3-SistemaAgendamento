@@ -1,0 +1,4 @@
+flowchart LR
+    r(("Recepcionista")) -- "1: RegistrarVeterinario()" --> u["recepcionista:Usuario"]
+    u -- "2: CriarUsuario()" --> a[":Autenticador"]
+    a -- "3: AddUsuario(veterinario)" --> b[":Banco"]

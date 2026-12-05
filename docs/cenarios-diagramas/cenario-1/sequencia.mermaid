@@ -1,0 +1,13 @@
+sequenceDiagram
+    actor r as Recepcionista
+    participant a as :Autenticador
+    r->>a: AutenticarUsuario(usuario)
+
+    participant u as recepcionista:Usuario
+    a->>u: RegistrarAnimal()
+
+    participant b as :Banco
+    u->>b: AddAnimal(animal)
+    b-->>u: true
+
+    u-->>r: mostra o sucesso

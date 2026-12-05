@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor r as Recepcionista
+    participant u as recepcionista:Usuario
+    r->>u: RegistrarConsulta()
+
+    participant b as :Banco
+    u->>b: GetAnimais()
+    b-->>u: animais
+    u-->>r: mostra os animais
+    r->>u: escolhe o animal
+
+    participant v as :Veterinario
+    u->>v: MostrarVeterinarios()
+    v-->>r: mostra os veterinarios
+    r->>u: escolhe o veterinario
+    u->>v: GetVeterinario(indice)
+    v-->>u: veterinario
+
+    u->>b: AddConsulta(consulta)
+    b-->>u: true
+    u-->>r: mostra o sucesso

@@ -1,0 +1,4 @@
+flowchart LR
+    r(("Recepcionista")) -- "1: RegistrarConsulta()<br>3: escolhe o animal<br>5: escolhe o veterinario" --> u["recepcionista:Usuario"]
+    u -- "2: GetAnimais()<br>7: AddConsulta(consulta)" --> b[":Banco"]
+    u -- "4: MostrarVeterinarios()<br>6: GetVeterinario(indice)" --> v[":Veterinario"]
