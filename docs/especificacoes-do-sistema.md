@@ -146,7 +146,7 @@ Cada categoria de prioridade do MoSCoW está definida, com sua respectiva justif
 
 Demais foram explícitas pelo enunciado ou sugeridas pela I.A. com a intenção de melhorar a qualidade do projeto, conforme indicado.
 
-> [Link para o repositório GitHub](https://github.com/GBelloS/InfnetBloco3-SistemaAgendamento)
+> [Link para o repositório GitHub](https://github.com/GBelloS/InfnetBloco3-SistemaAgendamento/tree/tp2)
 
 ## TP2.1 Modele o diagrama de classes do sistema
 
@@ -175,13 +175,13 @@ classDiagram
     }
     class Usuario {
         <<abstract>>
-        #MostrarMenu()* void
+        +MostrarOpc()* void
     }
     Autenticador -- Banco
     Banco o-- Usuario
 
     class Recepcionista {
-        +MostrarMenu() void
+        +MostrarOpc() void
 
         -RegistrarAnimal() void
         -EditarAnimal() void
@@ -203,18 +203,16 @@ classDiagram
         -nomeTutor: string
         -telTutor: string
         
-        +Mostrar() void
+        +GetInfo() string
 
-        +SetNome() void
-        +SetEspecie() void
         +SetIdade() void
         +SetNomeTutor() void
         +SetTelTutor() void
     }
     class Especie {
         <<enumeration>>
-        +cao = "cão"
-        +gato = "gato"
+        +cao
+        +gato
     }
     Usuario <|-- Recepcionista
     Banco o-- Animal
@@ -229,7 +227,7 @@ classDiagram
         %% Recepcionista
         +GetVeterinario() Veterinario$
 
-        +MostrarMenu() void
+        +MostrarOpc() void
         -ConcluirConsulta() void
         -VisualizarConsultas() void
         -InserirObs() void
@@ -252,9 +250,9 @@ classDiagram
     }
     class Situacao {
         <<enumeration>>
-        +agendada = "agendada"
-        +realizada = "realizada"
-        +cancelada = "cancelada"
+        +agendada
+        +realizada
+        +cancelada
     }
     Banco o-- Consulta
     Consulta --> Animal
