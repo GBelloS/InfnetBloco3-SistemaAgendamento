@@ -24,8 +24,7 @@ public class Consulta(Animal animal, Veterinario veterinario, DateTime horario) 
         situacao = Situacao.realizada;
     }
 
-    public static bool ValidaHorario(DateTime horario)
-    {
+    public static bool ValidaHorario(DateTime horario) {
         if (
             horario.DayOfWeek == DayOfWeek.Saturday ||
             horario.DayOfWeek == DayOfWeek.Sunday ||

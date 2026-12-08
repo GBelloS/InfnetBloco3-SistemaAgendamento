@@ -1,7 +1,6 @@
 namespace SistemaAgendamento.Usuarios;
 
-public class Veterinario : Usuario
-{
+public class Veterinario : Usuario {
     private static readonly List<Veterinario> veterinarios = [];
 
     public string Nome { get; }
@@ -13,9 +12,12 @@ public class Veterinario : Usuario
     public static Veterinario GetVeterinario(int indice) {
         return veterinarios[indice];
     }
+    public static bool ExisteVeterinario() {
+        return veterinarios.Count > 0;
+    }
     public override void MostrarOpc() { }
 
-    public Veterinario(string nome, string crmv){
+    public Veterinario(string nome, string crmv) {
         Nome = nome;
         this.crmv = crmv;
 

@@ -2,14 +2,12 @@ using SistemaAgendamento.Usuarios;
 
 namespace SistemaAgendamento.BancoSpace;
 
-public class Banco
-{
+public class Banco {
     public static List<Animal> Animais { get; } = [];
     private static readonly Dictionary<string, Usuario> usuarios = [];
     public static List<Consulta> Consultas { get; } = [];
 
-    public static bool AddAnimal(Animal animal)
-    {
+    public static bool AddAnimal(Animal animal) {
         try {
             Animais.Add(animal);
             return true;
@@ -17,8 +15,7 @@ public class Banco
             return false;
         }
     }
-    public static bool AddConsulta(Consulta consulta)
-    {
+    public static bool AddConsulta(Consulta consulta) {
         try {
             Consultas.Add(consulta);
             return true;

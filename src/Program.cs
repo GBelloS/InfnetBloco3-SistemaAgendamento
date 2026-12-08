@@ -2,16 +2,14 @@
 
 namespace SistemaAgendamento;
 
-public class Program
-{
-    public static void Main()
-    {
-        Console.WriteLine("==========================================");
+public class Program {
+    public static void Main() {
+        Console.WriteLine(Utils.separator);
         Console.WriteLine("========= SISTEMA DE AGENDAMENTO =========");
 
         new Recepcionista().MostrarOpc();
 
         Console.WriteLine("=========== PROGRAMA ENCERRADO ===========");
-        Console.WriteLine("==========================================");
+        Console.WriteLine(Utils.separator);
     }
 }

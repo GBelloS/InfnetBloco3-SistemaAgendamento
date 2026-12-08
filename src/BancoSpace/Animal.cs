@@ -11,8 +11,7 @@ public class Animal {
     public string NomeTutor { private get; set; }
     public string TelTutor { private get; set; }
 
-    public Animal(string nome, Especie especie, int idade, string nomeTutor, string telTutor)
-    {
+    public Animal(string nome, Especie especie, int idade, string nomeTutor, string telTutor) {
         this.nome = nome;
         this.especie = especie;
 
