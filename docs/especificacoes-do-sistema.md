@@ -364,3 +364,15 @@ flowchart LR
     u -- "2: GetAnimais()<br>7: AddConsulta(consulta)" --> b[":Banco"]
     u -- "4: MostrarVeterinarios()<br>6: GetVeterinario(indice)" --> v[":Veterinario"]
 ```
+
+## TP2.6 Valide a correspondência entre modelo e código
+
+De um modo geral planejei o diagrama de classes já pensando na estrutura do código como orientação a objeto inspirado no protótipo desenvolvido no TP1. Portanto, a maior parte das classes do diagrama de do código são uma correspondência exata, salvo a ausência de implementações futuras e as seguintes exceções:
+
+- **Classe Utils**: Muitas funções se mostraram recorrentes em comum com as classes, sendo essas bem generalistas e não exatamente uma correspondência semântica às classes que a utilizariam. Por este motivo foi escolhido a criação da classe extra Utils que as conteriam, incluindo variáveis globais utilizadas por todo o projeto.
+
+- **Atributo Info de Animal**: A intenção era que GetInfo gerasse o atributo quando chamada, mas achei que seria mais interessante ser um atributo gerado no construtor.
+
+- **Método ExisteVeterinario**: Necessário durante a implementação de tratamento de exceções, pois percebi que não deveria ser permitido criar consultas caso não exista nenhum veterinário cadastrado.
+
+- **Enum TipoUsuario**: Pensei em o método CriarUsuario do Autenticador ser genérico, criando o usuário a partir de um argumento que o definisse, mas não achei relevante colocar o Enum no diagrama, apenas o implementando no código quando escrito.
